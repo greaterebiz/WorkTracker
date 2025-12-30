@@ -1,0 +1,99 @@
+{
+  "import_version": "1.0",
+  "target_project": "DAVES_PROJECT_TRACKER",
+  "target_subproject": "Enhancements",
+  "tasks": [
+    {
+      "title": "Time Tracking Integration",
+      "description": "Log hours against tasks and auto-generate work summaries. Enable daily/weekly/monthly reports with billable vs non-billable breakdown.",
+      "type": "feature",
+      "priority": "high",
+      "status": "planned",
+      "environment": "dev",
+      "target_revision": "v1.1",
+      "steps": [
+        {"description": "Add time_entries table (task_id, hours, billable, date, notes)", "status": "pending"},
+        {"description": "Create time entry UI - quick log from task view", "status": "pending"},
+        {"description": "Build summary report generator (daily/weekly/monthly)", "status": "pending"},
+        {"description": "Add export to markdown for work summaries", "status": "pending"}
+      ]
+    },
+    {
+      "title": "Changelog Export",
+      "description": "Pull completed tasks into formatted release notes. Group by version, type, and subproject.",
+      "type": "feature",
+      "priority": "medium",
+      "status": "planned",
+      "environment": "dev",
+      "target_revision": "v1.1",
+      "steps": [
+        {"description": "Add 'included_in_changelog' flag to tasks", "status": "pending"},
+        {"description": "Create changelog generator grouped by target_revision", "status": "pending"},
+        {"description": "Support multiple output formats (markdown, HTML, plain text)", "status": "pending"},
+        {"description": "Add changelog preview before export", "status": "pending"}
+      ]
+    },
+    {
+      "title": "Git Commit Linking",
+      "description": "Associate tasks with specific Git commits or branches. Enables traceability from task to code change.",
+      "type": "feature",
+      "priority": "medium",
+      "status": "planned",
+      "environment": "dev",
+      "target_revision": "v1.2",
+      "steps": [
+        {"description": "Add commits table (task_id, commit_hash, branch, message, timestamp)", "status": "pending"},
+        {"description": "Create UI for manually linking commits to tasks", "status": "pending"},
+        {"description": "Display linked commits on task detail view", "status": "pending"},
+        {"description": "Optional: Git hook script to auto-link commits by task ID in message", "status": "pending"}
+      ]
+    },
+    {
+      "title": "Deployment Checklist",
+      "description": "Attach pre-deploy and post-deploy verification steps to tasks. Ensure nothing gets missed during releases.",
+      "type": "feature",
+      "priority": "medium",
+      "status": "planned",
+      "environment": "dev",
+      "target_revision": "v1.2",
+      "steps": [
+        {"description": "Add deployment_checklists table with reusable templates", "status": "pending"},
+        {"description": "Allow attaching checklist to task when status changes to 'ready for deploy'", "status": "pending"},
+        {"description": "Track checklist completion with timestamps", "status": "pending"},
+        {"description": "Block status change to 'completed' until checklist done (optional)", "status": "pending"}
+      ]
+    },
+    {
+      "title": "Target Revision Auto-Increment",
+      "description": "When tasks for a version are completed, suggest next version number for new tasks. Follows semver conventions.",
+      "type": "enhancement",
+      "priority": "low",
+      "status": "planned",
+      "environment": "dev",
+      "target_revision": "v1.2",
+      "steps": [
+        {"description": "Track 'current working version' per subproject", "status": "pending"},
+        {"description": "Auto-populate target_revision field on new tasks", "status": "pending"},
+        {"description": "Add 'bump version' action (patch/minor/major)", "status": "pending"},
+        {"description": "Show version summary - tasks planned for each upcoming version", "status": "pending"}
+      ]
+    },
+    {
+      "title": "Task Import Function",
+      "description": "Import tasks from JSON files like this one. Enables sharing task templates and bulk task creation.",
+      "type": "feature",
+      "priority": "high",
+      "status": "planned",
+      "environment": "dev",
+      "target_revision": "v1.1",
+      "steps": [
+        {"description": "Define JSON import schema (this file serves as reference)", "status": "pending"},
+        {"description": "Create import endpoint in Flask API", "status": "pending"},
+        {"description": "Add file upload UI in config or tasks page", "status": "pending"},
+        {"description": "Validate JSON structure before import", "status": "pending"},
+        {"description": "Preview tasks before confirming import", "status": "pending"},
+        {"description": "Handle duplicate detection (by title within subproject)", "status": "pending"}
+      ]
+    }
+  ]
+}

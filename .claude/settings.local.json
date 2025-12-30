@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(mysql:*)",
+      "Bash(python3:*)",
+      "Bash(./start.sh)",
+      "Bash(chmod:*)",
+      "Bash(osacompile:*)",
+      "Bash(open:*)",
+      "Bash(screencapture:*)",
+      "Bash(killall:*)",
+      "Bash(iconutil:*)",
+      "Bash(cat:*)",
+      "Bash(lsof:*)",
+      "Bash(xargs kill -9)",
+      "Bash(git describe:*)",
+      "Bash(/Applications/MAMP/Library/bin/mysql:*)",
+      "Bash(/Applications/MAMP/Library/bin/grep:*)",
+      "Bash(md5:*)",
+      "Bash(kill:*)",
+      "Bash(pkill:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dave's Project Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}?v=13" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar bg-dark text-white p-3">
+                <h4 class="mb-4"><i class="bi bi-kanban"></i> Project Tracker</h4>
+
+                <div class="mb-4">
+                    <button class="btn btn-success w-100 mb-2" onclick="showCreateModal()">
+                        <i class="bi bi-plus-circle"></i> New Task
+                    </button>
+                    <a href="/todos" class="btn btn-outline-light w-100 mb-2">
+                        <i class="bi bi-check2-square"></i> Daily To-Dos
+                    </a>
+                    <a href="/daily-summary" class="btn btn-outline-light w-100 mb-2">
+                        <i class="bi bi-journal-text"></i> Daily Summary
+                    </a>
+                    <a href="/time-tracking" class="btn btn-outline-light w-100 mb-3">
+                        <i class="bi bi-clock-history"></i> Time Tracking
+                    </a>
+                </div>
+
+                <h6 class="text-muted">Filters</h6>
+
+                <div class="mb-3">
+                    <label class="form-label small">Project</label>
+                    <select class="form-select form-select-sm" id="filterProject" onchange="loadTasks()">
+                        <option value="">All Projects</option>
+                        <!-- Projects loaded dynamically from database -->
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small">Priority</label>
+                    <select class="form-select form-select-sm" id="filterPriority" onchange="loadTasks()">
+                        <option value="">All Priorities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-sm btn-outline-light w-100 mb-3" onclick="clearFilters()">
+                    <i class="bi bi-x-circle"></i> Clear Filters
+                </button>
+
+                <hr class="border-secondary">
+
+                <h6 class="text-muted">Settings</h6>
+                <a href="/config" class="btn btn-sm btn-outline-light w-100 mb-2">
+                    <i class="bi bi-gear"></i> Configuration
+                </a>
+                <a href="/features" class="btn btn-sm btn-outline-light w-100">
+                    <i class="bi bi-stars"></i> Features
+                </a>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+                <div class="row">
+                    <!-- Activity Note Entry -->
+                    <div class="col-md-3" id="activityNoteCard" style="display: none;">
+                        <div class="card border-primary h-100 d-flex flex-column" style="max-height: calc(100vh - 120px);">
+                            <div class="card-header bg-primary text-white">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-pencil-square"></i>
+                                    <strong>Activity Log</strong>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex flex-column" style="flex: 1; min-height: 0;">
+                                <!-- New Note Entry (Top 50%) -->
+                                <div style="flex: 0 0 50%; display: flex; flex-direction: column; padding-bottom: 10px; border-bottom: 2px solid #dee2e6;">
+                                    <div class="mb-2">
+                                        <strong class="text-primary" id="activeTaskTitle">Loading...</strong>
+                                    </div>
+                                    <textarea class="form-control mb-2" id="activityNote" placeholder="Log what you're working on..." style="resize: vertical; flex: 1; min-height: 100px;"></textarea>
+                                    <div class="d-grid">
+                                        <button class="btn btn-primary" onclick="logActivity()">
+                                            <i class="bi bi-plus-circle"></i> Log Activity
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Recent Notes (Bottom 50%) -->
+                                <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 10px;">
+                                    <h6 class="mb-2">Today's Activity</h6>
+                                    <div id="recentNotes" style="flex: 1; overflow-y: auto; font-size: 0.85rem;">
+                                        <div class="text-muted small text-center py-3">
+                                            <i class="bi bi-clock-history"></i><br>
+                                            Recent notes will appear here
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tasks Section -->
+                    <div id="tasksSection" class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <h2 class="mb-0">Tasks</h2>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-sm btn-outline-primary active" id="viewAllBtn" onclick="switchView('all')">
+                                All Tasks
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="viewSelectedBtn" onclick="switchView('selected')">
+                                <i class="bi bi-star-fill"></i> Selected
+                            </button>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="viewPlannedBtn" onclick="switchView('planned')">
+                                Planned
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="viewInProgressBtn" onclick="switchView('in_progress')">
+                                In Progress
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="viewCompletedBtn" onclick="switchView('completed')">
+                                Completed
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="viewOnHoldBtn" onclick="switchView('on_hold')">
+                                On Hold
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="viewCancelledBtn" onclick="switchView('cancelled')">
+                                Cancelled
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-warning" id="clearSelectedBtn" onclick="clearAllSelected()">
+                            <i class="bi bi-x-circle"></i> Clear All Selected
+                        </button>
+                    </div>
+                    <div>
+                        <span id="taskCount" class="badge bg-secondary">0 tasks</span>
+                    </div>
+                </div>
+
+                <div id="tasksContainer">
+                    <!-- Tasks will be loaded here -->
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Task Modal -->
+    <div class="modal fade" id="taskModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">New Task</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="taskForm">
+                        <input type="hidden" id="taskId">
+
+                        <div class="row">
+                            <!-- Left Column: Task Fields -->
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="taskTitle" class="form-label">Title *</label>
+                                    <input type="text" class="form-control" id="taskTitle" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="taskDescription" class="form-label">Description</label>
+                                    <textarea class="form-control" id="taskDescription" rows="2"></textarea>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-12 mb-3">
+                                        <label for="taskProject" class="form-label">Project *</label>
+                                        <div class="input-group">
+                                            <select class="form-select" id="taskProject" required onchange="loadSubprojects()">
+                                                <option value="">Select Project</option>
+                                            </select>
+                                            <button class="btn btn-outline-secondary" type="button" onclick="showQuickAddProject()" title="Add new project">
+                                                <i class="bi bi-plus-circle"></i>
+                                            </button>
+                                        </div>
+                                        <small class="form-text text-muted" id="projectDescription"></small>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label for="taskSubproject" class="form-label">Subproject</label>
+                                        <div class="input-group">
+                                            <select class="form-select" id="taskSubproject">
+                                                <option value="">None (General)</option>
+                                            </select>
+                                            <button class="btn btn-outline-secondary" type="button" onclick="showQuickAddSubproject()" title="Add new subproject">
+                                                <i class="bi bi-plus-circle"></i>
+                                            </button>
+                                        </div>
+                                        <small class="form-text text-muted" id="subprojectDescription"></small>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label for="taskClient" class="form-label">Client <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="taskClient" required>
+                                            <option value="">Select Client</option>
+                                        </select>
+                                        <small class="text-muted">Required for time tracking</small>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-6 mb-3">
+                                        <label for="taskType" class="form-label">Type *</label>
+                                        <select class="form-select" id="taskType" required>
+                                            <option value="">Select Type</option>
+                                            <option value="feature">Feature</option>
+                                            <option value="bug">Bug</option>
+                                            <option value="enhancement">Enhancement</option>
+                                            <option value="documentation">Documentation</option>
+                                            <option value="refactor">Refactor</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-6 mb-3">
+                                        <label for="taskStatus" class="form-label">Status</label>
+                                        <select class="form-select" id="taskStatus">
+                                            <option value="planned">Planned</option>
+                                            <option value="in_progress">In Progress</option>
+                                            <option value="completed">Completed</option>
+                                            <option value="on_hold">On Hold</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-6 mb-3">
+                                        <label for="taskPriority" class="form-label">Priority</label>
+                                        <select class="form-select" id="taskPriority">
+                                            <option value="low">Low</option>
+                                            <option value="medium" selected>Medium</option>
+                                            <option value="high">High</option>
+                                            <option value="critical">Critical</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="taskNotes" class="form-label">Notes</label>
+                                    <textarea class="form-control" id="taskNotes" rows="2"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: To-Do List -->
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label class="form-label mb-0">To-Do List</label>
+                                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="showAddStepForm()">
+                                            <i class="bi bi-plus-circle"></i> Add To-Do
+                                        </button>
+                                    </div>
+
+                                    <div id="addStepForm" class="card mb-2" style="display: none;">
+                                        <div class="card-body">
+                                            <input type="text" class="form-control form-control-sm mb-2" id="newStepTitle" placeholder="To-do item">
+                                            <div class="d-flex gap-2">
+                                                <button type="button" class="btn btn-sm btn-success" onclick="saveNewStep()">Add</button>
+                                                <button type="button" class="btn btn-sm btn-secondary" onclick="cancelAddStep()">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="taskStepsList" style="max-height: 450px; overflow-y: auto;">
+                                        <!-- To-dos will be loaded here -->
+                                    </div>
+                                </div>
+
+                                <!-- Time Tracking Section -->
+                                <div class="mb-3 mt-3 border-top pt-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label class="form-label mb-0">Time Tracking</label>
+                                        <button type="button" class="btn btn-sm btn-outline-success" onclick="showAddTimeForm()">
+                                            <i class="bi bi-clock"></i> Log Time
+                                        </button>
+                                    </div>
+
+                                    <!-- Time Entry Form -->
+                                    <div id="addTimeForm" class="card mb-2" style="display: none;">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-6 mb-2">
+                                                    <input type="number" class="form-control form-control-sm" id="newTimeHours" placeholder="Hours" step="0.25" min="0.01">
+                                                </div>
+                                                <div class="col-6 mb-2">
+                                                    <input type="date" class="form-control form-control-sm" id="newTimeDate">
+                                                </div>
+                                            </div>
+                                            <div class="form-check form-check-sm mb-2">
+                                                <input class="form-check-input" type="checkbox" id="newTimeBillable" checked>
+                                                <label class="form-check-label" for="newTimeBillable" style="font-size: 0.8rem;">
+                                                    Billable
+                                                </label>
+                                            </div>
+                                            <input type="text" class="form-control form-control-sm mb-2" id="newTimeNotes" placeholder="Notes (optional)">
+                                            <div class="d-flex gap-2">
+                                                <button type="button" class="btn btn-sm btn-success" onclick="saveNewTimeEntry()">Add</button>
+                                                <button type="button" class="btn btn-sm btn-secondary" onclick="cancelAddTime()">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Time Summary -->
+                                    <div id="timeSummary" class="mb-2" style="display: none;">
+                                        <small class="text-muted">
+                                            Total: <strong id="totalHours">0</strong>h
+                                            (Billable: <strong id="billableHours">0</strong>h)
+                                        </small>
+                                    </div>
+
+                                    <!-- Time Entries List -->
+                                    <div id="timeEntriesList" style="max-height: 200px; overflow-y: auto;">
+                                        <!-- Time entries will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveTask()">Save Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Add Project Modal -->
+    <div class="modal fade" id="quickAddProjectModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Project</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="quickProjectForm">
+                        <div class="mb-3">
+                            <label for="quickProjectCode" class="form-label">Code *</label>
+                            <input type="text" class="form-control" id="quickProjectCode" required placeholder="e.g., MY_PROJECT">
+                            <small class="form-text text-muted">Unique identifier (uppercase, underscores allowed)</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="quickProjectName" class="form-label">Name *</label>
+                            <input type="text" class="form-control" id="quickProjectName" required placeholder="e.g., My Project">
+                        </div>
+                        <div class="mb-3">
+                            <label for="quickProjectDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="quickProjectDescription" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveQuickProject()">Add Project</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Add Subproject Modal -->
+    <div class="modal fade" id="quickAddSubprojectModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Subproject</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="quickSubprojectForm">
+                        <div class="mb-3">
+                            <label class="form-label">Parent Project</label>
+                            <input type="text" class="form-control" id="quickSubprojectParent" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="quickSubprojectCode" class="form-label">Code *</label>
+                            <input type="text" class="form-control" id="quickSubprojectCode" required placeholder="e.g., my_module">
+                            <small class="form-text text-muted">Unique identifier (lowercase, underscores allowed)</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="quickSubprojectName" class="form-label">Name *</label>
+                            <input type="text" class="form-control" id="quickSubprojectName" required placeholder="e.g., My Module">
+                        </div>
+                        <div class="mb-3">
+                            <label for="quickSubprojectDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="quickSubprojectDescription" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveQuickSubproject()">Add Subproject</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=12"></script>
+</body>
+</html>

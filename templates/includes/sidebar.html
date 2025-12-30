@@ -1,0 +1,29 @@
+<!-- Sidebar -->
+<div class="col-md-2 sidebar bg-dark text-white p-3">
+    <h4 class="mb-4"><i class="bi bi-kanban"></i> Project Tracker</h4>
+
+    <a href="/" class="btn {{ 'btn-light' if active_page == 'tasks' else 'btn-outline-light' }} w-100 mb-2">
+        <i class="bi bi-list-task"></i> Tasks
+    </a>
+    <a href="/todos" class="btn {{ 'btn-light' if active_page == 'todos' else 'btn-outline-light' }} w-100 mb-2">
+        <i class="bi bi-check2-square"></i> Daily To-Dos
+    </a>
+    <a href="/daily-summary" class="btn {{ 'btn-light' if active_page == 'daily-summary' else 'btn-outline-light' }} w-100 mb-2">
+        <i class="bi bi-journal-text"></i> Daily Summary
+    </a>
+    <a href="/time-tracking" class="btn {{ 'btn-light' if active_page == 'time-tracking' else 'btn-outline-light' }} w-100 mb-2">
+        <i class="bi bi-clock-history"></i> Time Tracking
+    </a>
+
+    <hr class="border-secondary my-3">
+
+    <a href="/config" class="btn {{ 'btn-light' if active_page == 'config' else 'btn-outline-light' }} w-100 mb-2">
+        <i class="bi bi-gear"></i> Configuration
+    </a>
+    <a href="/backup" class="btn {{ 'btn-light' if active_page == 'backup' else 'btn-outline-light' }} w-100 mb-2">
+        <i class="bi bi-cloud-arrow-down"></i> Backup & Restore
+    </a>
+    <a href="/features" class="btn {{ 'btn-light' if active_page == 'features' else 'btn-outline-light' }} w-100">
+        <i class="bi bi-stars"></i> Features
+    </a>
+</div>

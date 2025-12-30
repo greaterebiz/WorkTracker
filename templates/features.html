@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Dave's Project Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <style>
+        .feature-card {
+            transition: transform 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #0d6efd;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+    </style>
+</head>
+<body>
+    {% set active_page = 'features' %}
+    <div class="container-fluid">
+        <div class="row">
+            {% include 'includes/sidebar.html' %}
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-0">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="container text-center">
+                        <h1 class="display-4 fw-bold mb-3">
+                            <i class="bi bi-rocket-takeoff"></i> Dave's Project Tracker
+                        </h1>
+                        <p class="lead">A powerful, feature-rich task and time management system</p>
+                        <p class="mb-0">Built for efficiency, designed for developers</p>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <!-- Core Features -->
+                    <div class="row mb-5">
+                        <div class="col-12 mb-4">
+                            <h2 class="text-center mb-4"><i class="bi bi-star-fill text-warning"></i> Core Features</h2>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-kanban feature-icon mb-3"></i>
+                                    <h4 class="card-title">Task Management</h4>
+                                    <p class="card-text">Organize tasks by projects and subprojects with customizable properties including type, priority, status, and environment.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Multiple projects support</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Hierarchical subprojects</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Custom task types</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Priority levels</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-list-check feature-icon mb-3"></i>
+                                    <h4 class="card-title">Multi-Step Tasks</h4>
+                                    <p class="card-text">Break down complex tasks into manageable steps with individual status tracking and progress visualization.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Unlimited steps per task</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Step status tracking</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Progress indicators</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Drag-to-reorder</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-lightning-fill feature-icon mb-3"></i>
+                                    <h4 class="card-title">Quick-Edit Badges</h4>
+                                    <p class="card-text">Click any badge on a task card to instantly update that property without opening the full edit modal.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Edit project/subproject</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Change type, status, priority</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Update environment</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Assign clients</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Tracking Features -->
+                    <div class="row mb-5">
+                        <div class="col-12 mb-4">
+                            <h2 class="text-center mb-4"><i class="bi bi-stopwatch text-primary"></i> Time Tracking & Billing</h2>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body">
+                                    <h4 class="card-title text-center mb-3">
+                                        <i class="bi bi-clock-history feature-icon"></i>
+                                        <br>Integrated Timers
+                                    </h4>
+                                    <p class="card-text">Built-in timer on every task card with billable and non-billable tracking.</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Start/Stop timers directly from task cards</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Separate billable and non-billable timers</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Real-time elapsed time display</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Auto-save every 1 minute</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Timer persistence across page reloads</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Time accumulation to daily entries</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Auto-stop other timers (work on one task at a time)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body">
+                                    <h4 class="card-title text-center mb-3">
+                                        <i class="bi bi-graph-up feature-icon"></i>
+                                        <br>Time Tracking Summary
+                                    </h4>
+                                    <p class="card-text">Comprehensive time tracking reports grouped by month and client.</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Monthly time summaries</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Group by client and billable status</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Quarter-hour rounding for invoicing</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Subtotals and grand totals</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Detailed entry-level breakdown</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Logging -->
+                    <div class="row mb-5">
+                        <div class="col-12 mb-4">
+                            <h2 class="text-center mb-4"><i class="bi bi-journal-text text-warning"></i> Activity Logging & Reporting</h2>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body">
+                                    <h4 class="card-title text-center mb-3">
+                                        <i class="bi bi-pencil-square feature-icon"></i>
+                                        <br>Activity Note Panel
+                                    </h4>
+                                    <p class="card-text">Log your work activity in real-time with an intelligent note-taking panel that appears when a timer is running.</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Auto-displays when timer starts</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Shows active task name</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Quick note entry textarea</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Automatic task association</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Real-time recent notes display</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Scrollable notes history</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body">
+                                    <h4 class="card-title text-center mb-3">
+                                        <i class="bi bi-file-earmark-text feature-icon"></i>
+                                        <br>Daily Summary
+                                    </h4>
+                                    <p class="card-text">Generate comprehensive markdown summaries of your daily work activities grouped by client and task.</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Date-based summary generation</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Grouped by client and task</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Markdown-formatted output</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Copy to clipboard feature</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Time-stamped activity logs</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Perfect for stand-ups and reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Organization Features -->
+                    <div class="row mb-5">
+                        <div class="col-12 mb-4">
+                            <h2 class="text-center mb-4"><i class="bi bi-folder-fill text-success"></i> Organization & Configuration</h2>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-person-badge feature-icon mb-3"></i>
+                                    <h4 class="card-title">Client Management</h4>
+                                    <p class="card-text">Manage clients and assign them to tasks for accurate time tracking and billing.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Add/Edit/Delete clients</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Active/Inactive status</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Task-level client assignment</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Client-based time reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-funnel feature-icon mb-3"></i>
+                                    <h4 class="card-title">Advanced Filtering</h4>
+                                    <p class="card-text">Powerful filtering system to find exactly the tasks you need.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Filter by project</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Filter by status</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Filter by priority</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Filter by environment</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-star-fill feature-icon mb-3"></i>
+                                    <h4 class="card-title">Task Selection</h4>
+                                    <p class="card-text">Mark important tasks as selected and view them in a dedicated view.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Star/unstar tasks</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Selected tasks view</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Quick focus on priorities</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Bulk clear selected</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-check2-square feature-icon mb-3"></i>
+                                    <h4 class="card-title">Daily To-Do List</h4>
+                                    <p class="card-text">Consolidated view of all uncompleted to-dos across all active tasks.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Grouped by project and task</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Simple checkbox interface</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Priority-based sorting</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Filter by priority level</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Click task to jump to main view</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Real-time stats display</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="row mb-5">
+                        <div class="col-12 mb-4">
+                            <h2 class="text-center mb-4"><i class="bi bi-database text-info"></i> Data Management</h2>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body">
+                                    <h4 class="card-title text-center mb-3">
+                                        <i class="bi bi-cloud-upload feature-icon"></i>
+                                        <br>Bulk Import
+                                    </h4>
+                                    <p class="card-text">Import multiple tasks at once from JSON files.</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-check-circle text-success"></i> JSON-based import format</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Import tasks with steps</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Auto-create projects/subprojects</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Duplicate detection</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Preview before importing</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body">
+                                    <h4 class="card-title text-center mb-3">
+                                        <i class="bi bi-gear-fill feature-icon"></i>
+                                        <br>Dynamic Configuration
+                                    </h4>
+                                    <p class="card-text">Fully configurable projects, subprojects, and clients.</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Add/Edit/Delete projects</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Manage subprojects</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Configure clients</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> No code changes needed</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Cascading relationships</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backup & Restore -->
+                    <div class="row mb-5">
+                        <div class="col-12 mb-4">
+                            <h2 class="text-center mb-4"><i class="bi bi-shield-check text-success"></i> Backup & Restore</h2>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body">
+                                    <h4 class="card-title text-center mb-3">
+                                        <i class="bi bi-database-fill-down feature-icon"></i>
+                                        <br>Database Backup
+                                    </h4>
+                                    <p class="card-text">Comprehensive database backup and restore functionality to protect your project data.</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-check-circle text-success"></i> One-click database backups</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Timestamped backup files</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Automated restore scripts</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Download backups locally</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Browse and delete old backups</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body">
+                                    <h4 class="card-title text-center mb-3">
+                                        <i class="bi bi-file-earmark-zip feature-icon"></i>
+                                        <br>Application Backup
+                                    </h4>
+                                    <p class="card-text">Backup your entire application codebase separately from database backups.</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Complete codebase snapshots</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Compressed tar.gz archives</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Separate from database backups</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Download and restore scripts</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Version history management</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UI/UX Features -->
+                    <div class="row mb-5">
+                        <div class="col-12 mb-4">
+                            <h2 class="text-center mb-4"><i class="bi bi-palette text-danger"></i> User Experience</h2>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-layout-text-window feature-icon mb-3"></i>
+                                    <h4 class="card-title">Clean Interface</h4>
+                                    <p class="card-text">Modern, responsive design built with Bootstrap 5.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Card-based task layout</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Color-coded priorities</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Badge system for metadata</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Responsive design</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-speedometer2 feature-icon mb-3"></i>
+                                    <h4 class="card-title">Fast & Efficient</h4>
+                                    <p class="card-text">Optimized for speed with real-time updates.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Instant task updates</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> No page reloads needed</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Minimal clicks required</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Keyboard-friendly</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <div class="card feature-card h-100 shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-box-arrow-in-down-right feature-icon mb-3"></i>
+                                    <h4 class="card-title">Rich Interactions</h4>
+                                    <p class="card-text">Intuitive interactions throughout the application.</p>
+                                    <ul class="list-unstyled text-start small">
+                                        <li><i class="bi bi-check-circle text-success"></i> Modal-based editing</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Inline quick-edits</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Hover tooltips</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Confirmation dialogs</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Features -->
+                    <div class="row mb-5">
+                        <div class="col-12 mb-4">
+                            <h2 class="text-center mb-4"><i class="bi bi-cpu text-secondary"></i> Technical Details</h2>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="card shadow">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5><i class="bi bi-server"></i> Backend</h5>
+                                            <ul>
+                                                <li>Flask web framework (Python)</li>
+                                                <li>MySQL database with PyMySQL</li>
+                                                <li>RESTful API architecture</li>
+                                                <li>JSON-based data exchange</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5><i class="bi bi-code-square"></i> Frontend</h5>
+                                            <ul>
+                                                <li>Bootstrap 5 for UI components</li>
+                                                <li>Vanilla JavaScript (no frameworks)</li>
+                                                <li>Bootstrap Icons</li>
+                                                <li>Local storage for timer persistence</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <div class="row mb-5">
+                        <div class="col-12">
+                            <div class="card bg-primary text-white shadow-lg">
+                                <div class="card-body text-center p-5">
+                                    <h2 class="mb-4">Ready to Get Started?</h2>
+                                    <p class="lead mb-4">Manage your tasks efficiently with all these powerful features at your fingertips.</p>
+                                    <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                        <a href="/" class="btn btn-light btn-lg">
+                                            <i class="bi bi-list-task"></i> View Tasks
+                                        </a>
+                                        <a href="/todos" class="btn btn-outline-light btn-lg">
+                                            <i class="bi bi-check2-square"></i> Daily To-Dos
+                                        </a>
+                                        <a href="/daily-summary" class="btn btn-outline-light btn-lg">
+                                            <i class="bi bi-journal-text"></i> Daily Summary
+                                        </a>
+                                        <a href="/config" class="btn btn-outline-light btn-lg">
+                                            <i class="bi bi-gear"></i> Configure
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
